@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "roomDirectory": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() == auth.uid && newData.child('status').val() == 'waiting') || (data.exists() && data.child('status').val() == 'waiting' && data.child('guestUid').val() == null && newData.child('hostUid').val() == data.child('hostUid').val() && newData.child('guestUid').val() == auth.uid && newData.child('status').val() == 'playing') || (data.exists() && !newData.exists() && (data.child('hostUid').val() == auth.uid || data.child('guestUid').val() == auth.uid)))",
+        ".validate": "newData.hasChildren(['hostUid', 'status', 'createdAt']) && newData.child('hostUid').isString() && newData.child('status').isString() && newData.child('createdAt').isNumber() && (newData.child('status').val() == 'waiting' || newData.child('status').val() == 'playing')"
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && (data.child('hostUid').val() == auth.uid || data.child('guestUid').val() == auth.uid)",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() == auth.uid && newData.child('status').val() == 'waiting' && newData.child('state').child('ply').val() == 0) || (data.exists() && data.child('status').val() == 'waiting' && data.child('guestUid').val() == null && newData.child('guestUid').val() == auth.uid && root.child('roomDirectory').child($code).child('guestUid').val() == auth.uid && newData.child('hostUid').val() == data.child('hostUid').val() && newData.child('hostProfile').child('nick').val() == data.child('hostProfile').child('nick').val() && newData.child('hostProfile').child('tag').val() == data.child('hostProfile').child('tag').val() && newData.child('hostProfile').child('comment').val() == data.child('hostProfile').child('comment').val() && newData.child('state').child('fen').val() == data.child('state').child('fen').val() && newData.child('state').child('ply').val() == data.child('state').child('ply').val() && newData.child('state').child('moves').numChildren() == data.child('state').child('moves').numChildren() && newData.child('status').val() == 'playing') || (!newData.exists() && data.child('status').val() == 'abandoned' && (data.child('hostUid').val() == auth.uid || data.child('guestUid').val() == auth.uid)))",
+        "state": {
+          ".write": "auth != null && root.child('rooms').child($code).child('status').val() == 'playing' && ((data.child('turn').val() == 'w' && root.child('rooms').child($code).child('hostUid').val() == auth.uid) || (data.child('turn').val() == 'b' && root.child('rooms').child($code).child('guestUid').val() == auth.uid)) && newData.child('ply').val() == data.child('ply').val() + 1 && newData.child('moves').numChildren() == data.child('moves').numChildren() + 1 && ((data.child('turn').val() == 'w' && newData.child('turn').val() == 'b') || (data.child('turn').val() == 'b' && newData.child('turn').val() == 'w')) && newData.child('fen').isString() && newData.child('ply').val() <= 500",
+          ".validate": "newData.hasChildren(['fen', 'ply', 'turn', 'updatedAt']) && newData.child('fen').isString() && newData.child('moves').numChildren() == newData.child('ply').val() && newData.child('ply').isNumber() && newData.child('turn').isString() && (newData.child('turn').val() == 'w' || newData.child('turn').val() == 'b') && newData.child('updatedAt').isNumber()",
+          "moves": {
+            "$moveIndex": {
+              ".validate": "newData.hasChildren(['from', 'to']) && newData.child('from').isString() && newData.child('to').isString() && (!newData.child('promotion').exists() || newData.child('promotion').isString())"
+            }
+          }
+        },
+        "status": {
+          ".write": "auth != null && (root.child('rooms').child($code).child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('guestUid').val() == auth.uid) && ((data.val() == 'waiting' && root.child('rooms').child($code).child('hostUid').val() == auth.uid && newData.val() == 'abandoned') || (data.val() == 'playing' && (newData.val() == 'finished' || newData.val() == 'abandoned')) || (data.val() == 'finished' && newData.val() == 'abandoned'))",
+          ".validate": "newData.isString() && (newData.val() == 'waiting' || newData.val() == 'playing' || newData.val() == 'finished' || newData.val() == 'abandoned')"
+        }
+      }
+    }
+  }
+}

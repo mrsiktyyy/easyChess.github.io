@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+  <meta content="#11131a" name="theme-color"/>
+  <meta content="easyChess — минималистичные шахматы против бота. Играй без регистрации, меняй ник и оформление." name="description"/>
+  <title>
+   easyChess — шахматы без регистрации
+  </title>
+  <link href="./favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="./assets/css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="bg on" id="bgA">
+  </div>
+  <div class="bg" id="bgB">
+  </div>
+  <section aria-label="Главное меню" class="scr on" id="menu">
+   <div class="col">
+    <div class="rise logo" style="--i:0">
+     <div class="mark">
+     </div>
+     <h1>
+      easyChess
+     </h1>
+     <p>
+      Шахматы без регистрации
+     </p>
+    </div>
+    <button aria-label="Изменить гостевой ник" class="rise glass guest" id="guest" style="--i:1">
+     <span class="av" id="av">
+     </span>
+     <span class="gt">
+      <b id="nick">
+      </b>
+      <small>
+       Гостевой аккаунт
+      </small>
+     </span>
+     <span class="pen">
+      ✎
+     </span>
+    </button>
+    <button aria-label="Начать игру с ботом" class="rise glass btn main" id="bBot" style="--i:2">
+     Играть с ботом
+     <small>
+      Простой, средний, сильный
+     </small>
+    </button>
+    <button class="rise glass btn dis" style="--i:3">
+     Играть с другом
+     <small>
+      Скоро: по ссылке на комнату
+     </small>
+    </button>
+    <button aria-label="Открыть настройки" class="rise glass btn" id="bSet" style="--i:4">
+     Настройки
+    </button>
+   </div>
+  </section>
+  <section aria-label="Игровая доска" class="scr" id="game">
+   <div class="gcol">
+    <div class="rise glass bar" style="--i:0">
+     <span class="av" id="oav">
+      ♜
+     </span>
+     <b id="oname">
+     </b>
+     <i id="think">
+      думает…
+     </i>
+    </div>
+    <div aria-label="Шахматная доска. Выберите фигуру и клетку для хода." class="rise" id="board" role="application" style="--i:1">
+     <div class="tex">
+     </div>
+    </div>
+    <div class="rise glass bar" style="--i:2">
+     <span class="av" id="mav">
+     </span>
+     <b id="mname">
+     </b>
+    </div>
+    <div class="rise row" style="--i:3">
+     <button aria-label="Вернуться в меню" class="glass btn sm" id="gMenu">
+      В меню
+     </button>
+     <button aria-label="Начать новую партию" class="glass btn sm" id="gNew">
+      Заново
+     </button>
+    </div>
+   </div>
+  </section>
+  <div class="sheetw" id="shBot">
+   <div class="sheet glass">
+    <h3>
+     Игра с ботом
+    </h3>
+    <label>
+     Сложность
+    </label>
+    <div class="seg" id="sLvl">
+     <button data-v="0">
+      Простой
+     </button>
+     <button class="on" data-v="1">
+      Средний
+     </button>
+     <button data-v="2">
+      Сильный
+     </button>
+    </div>
+    <label>
+     Играть за
+    </label>
+    <div class="seg" id="sCol">
+     <button data-v="w">
+      Белых
+     </button>
+     <button data-v="b">
+      Чёрных
+     </button>
+     <button class="on" data-v="r">
+      Случайно
+     </button>
+    </div>
+    <button class="glass btn main" id="bGo">
+     Начать партию
+    </button>
+    <button class="btn" data-close="">
+     Отмена
+    </button>
+   </div>
+  </div>
+  <div class="sheetw" id="shSet">
+   <div class="sheet glass">
+    <h3>
+     Настройки
+    </h3>
+    <label>
+     Обои
+    </label>
+    <div class="wps" id="wps">
+    </div>
+    <label>
+     Звуки ходов
+    </label>
+    <div class="seg" id="sMv">
+     <button data-v="1">
+      Вкл
+     </button>
+     <button data-v="0">
+      Выкл
+     </button>
+    </div>
+    <input id="vol" max="1" min="0" step=".05" type="range"/>
+    <label>
+     Звук реакции (в конце партии)
+    </label>
+    <div class="seg" id="sRx">
+     <button data-v="0">
+      Нет
+     </button>
+     <button data-v="1">
+      1
+     </button>
+     <button data-v="2">
+      2
+     </button>
+     <button data-v="3">
+      3
+     </button>
+     <button data-v="r">
+      Любой
+     </button>
+    </div>
+    <button class="glass btn main" data-close="">
+     Готово
+    </button>
+   </div>
+  </div>
+  <div class="sheetw" id="shNick">
+   <div class="sheet glass">
+    <h3>
+     Ваш ник
+    </h3>
+    <input aria-label="Ваш ник" autocomplete="off" id="nIn" maxlength="16" type="text"/>
+    <button class="glass btn main" id="nOk">
+     Сохранить
+    </button>
+    <button class="btn" data-close="">
+     Отмена
+    </button>
+   </div>
+  </div>
+  <div id="end">
+   <div class="band">
+    <h2 id="eT">
+    </h2>
+    <p id="eS">
+    </p>
+   </div>
+   <div class="row ebtn">
+    <button class="glass btn sm" id="eMenu">
+     В меню
+    </button>
+    <button class="glass btn sm" id="eAgain">
+     Ещё раз
+    </button>
+   </div>
+  </div>
+  <div hidden="" id="engineError" role="alert">
+  </div>
+  <script src="./assets/js/engine-loader.js">
+  </script>
+ </body>
+</html>

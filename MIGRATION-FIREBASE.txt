@@ -1,0 +1,16 @@
+EASYCHESS → FIREBASE
+
+Полная версия:
+  Распакуй easyChess_firebase_release.zip и замени содержимое старого сайта новой папкой проекта.
+
+Если обновляешь существующий репозиторий вручную:
+  1. Замени index.html, README.md, assets/js/app.js.
+  2. Добавь assets/js/firebase-config.js и assets/js/firebase-online.js.
+  3. Добавь firebase-database.rules.json и firebase.json.
+  4. Удали старые файлы assets/js/supabase-config.js, assets/js/online.js и supabase-setup.sql.
+  5. В Firebase Console включи Authentication → Anonymous, создай Realtime Database и опубликуй правила из firebase-database.rules.json.
+  6. Заполни assets/js/firebase-config.js данными Firebase Web App.
+
+Важно:
+  В браузере должны быть только Firebase Web config поля apiKey/authDomain/databaseURL/projectId/appId.
+  Не добавляй service-account JSON, приватный ключ или Admin SDK credentials.
